@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>亲爱的牛牛 · Happy Birthday</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e9e2d2;color:#45647b;font-family:"Noto Sans SC","Microsoft YaHei",Georgia,serif;padding:18px}
+.wrap{width:min(100%,460px)}.stage{position:relative;width:100%;aspect-ratio:430/670;overflow:hidden;background:#6098b8;background-image:repeating-linear-gradient(0deg,#ffffff0b 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,#315e7910 0 1px,transparent 1px 5px);border:5px solid #eee5cf;box-shadow:0 9px 28px #405c7030}
+.page{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s,transform .55s;transform:translateX(12px);overflow:hidden}.page.active{opacity:1;visibility:visible;transform:translateX(0);z-index:2}
+.heading{position:absolute;top:3%;width:100%;text-align:center;font:bold clamp(30px,8.5vw,47px) Georgia,serif;letter-spacing:-1.5px;color:#f5edca;text-shadow:2px 3px #8a7558;white-space:nowrap}
+.subtitle{position:absolute;top:11%;left:5%;right:5%;display:flex;justify-content:space-between;color:#fff5dd;font:12px Georgia,serif;letter-spacing:1px}.subtitle b{color:#bd6258}
+.fabric{position:absolute;bottom:0;width:100%;height:18%;background-color:#f3eddd;background-image:repeating-linear-gradient(0deg,transparent 0 12px,#aac7d5 13px 17px),repeating-linear-gradient(90deg,transparent 0 12px,#aac7d5 13px 17px);border-top:5px solid #fff6e5}
+.deco{position:absolute;z-index:2;filter:drop-shadow(2px 3px 1px #34566b45)}
+.env{position:absolute;left:8%;width:84%;height:53%;bottom:5%;z-index:4;filter:drop-shadow(2px 4px 3px #344e5a40)}
+.back{position:absolute;inset:0;background:#f9efd7;border:2px solid #c9c5a7}
+.letter{position:absolute;z-index:3;left:12%;width:76%;height:75%;top:3%;background:#fff5df;border:2px solid #e0d2b4;box-shadow:0 3px 6px #6b58452a;text-align:center;padding:10px 5px;transform:translateY(60%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.env.open .letter{transform:translateY(-4%)}
+.flap{position:absolute;top:0;left:0;width:100%;height:57%;background:#d0d9b8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .85s;z-index:5}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.left,.right{position:absolute;bottom:0;width:51%;height:75%;background:#fff0d1;z-index:6}.left{left:0;clip-path:polygon(0 0,100% 100%,0 100%)}.right{right:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.front{position:absolute;bottom:0;width:100%;height:59%;background:#f8efd9;clip-path:polygon(0 100%,50% 0,100% 100%);z-index:7}
+.openbtn{position:absolute;z-index:10;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#b85d58;color:#fff4db;border:2px solid #fff1d7;border-radius:30px;padding:11px 19px;font-size:12px;box-shadow:0 4px #854b48;cursor:pointer}.env.open .openbtn{display:none}
+.fabricpaper{position:absolute;inset:17% 7% 8%;background:#fff4df;border:2px solid #e1d1b2;box-shadow:4px 5px 0 #34566b30;padding:5%;text-align:center}
+.small{font-size:9px;letter-spacing:2px;color:#a68a73}.sectitle{font-family:Georgia,serif;color:#b85e57;font-size:clamp(21px,6vw,28px);font-weight:bold;letter-spacing:1px}
+.action{background:#e6e9d2;border:1.5px solid #9ead92;border-radius:24px;padding:10px 17px;color:#506b70;font-size:12px;box-shadow:0 3px #a4b397;cursor:pointer}.action:disabled{opacity:.5;cursor:default}
+.footer{position:absolute;bottom:2%;width:100%;text-align:center;font-size:9px;letter-spacing:2px;color:#fff0d5}
+.float{animation:float 3s infinite ease-in-out}.flame{display:inline-block;animation:flicker .6s infinite alternate}
+.conf{position:absolute;z-index:15;top:42%;left:50%;pointer-events:none;animation:burst 1.7s ease-out forwards}
+@keyframes float{50%{transform:translateY(-7px) rotate(3deg)}}@keyframes flicker{to{transform:scale(.8) rotate(5deg)}}@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.2)}}
+.controls{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#927d69;font-size:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Mobile-browser tuning */
+html,body{width:100%;min-height:100%;margin:0}
+body{padding:max(8px,env(safe-area-inset-top)) 8px max(12px,env(safe-area-inset-bottom));}
+.wrap{width:min(100%,460px);margin:auto}
+.stage{width:100%;max-height:calc(100dvh - 86px);aspect-ratio:430/670}
+.action,.openbtn{min-height:42px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit}
+@media(max-width:520px){
+ body{display:flex;align-items:center;justify-content:center;background:#e9e2d2}
+ .wrap{width:100%;max-width:460px}
+ .stage{width:100%;height:auto;max-height:none;aspect-ratio:430/670}
+}
+@media(max-height:740px) and (max-width:520px){
+ body{align-items:flex-start}
+ .stage{width:auto;height:min( calc(100dvh - 72px), 670px );aspect-ratio:430/670;margin:auto}
+}
+</style>
+
+</head>
+<body><main class="wrap">
+<div class="stage" id="stage">
+<section class="page active" id="p1">
+<div class="heading">HAPPY BIRTHDAY</div><div class="subtitle"><span><b>●</b> MADE WITH LOVE</span><span><b>●</b> FOR YOU!</span></div>
+<svg class="deco float" style="left:4%;top:17%;width:16%" viewBox="0 0 80 125"><path d="M40 76Q12 70 14 37Q15 6 40 7Q68 9 66 40Q65 68 40 76L36 84Q43 103 37 120" fill="#d8e6d9" stroke="#fff3d8" stroke-width="4"/><path d="M40 12Q23 20 25 44" fill="none" stroke="white" stroke-width="3"/><path d="M40 76l-6 9h12z" fill="#b85d58"/></svg>
+<svg class="deco" style="right:4%;top:17%;width:18%" viewBox="0 0 100 100"><rect x="10" y="32" width="80" height="62" rx="4" fill="#c77c70" stroke="#fff3d9" stroke-width="5"/><path d="M50 32V94M10 53H90" stroke="#f5e9cc" stroke-width="7"/><path d="M50 31Q14 25 19 9Q25 -2 50 31Q77 -3 85 12Q91 27 50 31" fill="#e8ca79" stroke="#fff2d7" stroke-width="4"/></svg>
+<svg class="deco" style="right:3%;top:39%;width:16%" viewBox="0 0 80 80"><path d="M40 3L50 29L77 30L56 48L64 76L40 60L15 76L24 48L3 30L30 29Z" fill="#e8cb76" stroke="#fff4dc" stroke-width="4"/></svg>
+<svg class="deco" style="left:8%;top:42%;width:15%;transform:rotate(-8deg)" viewBox="0 0 70 85"><rect x="4" y="4" width="62" height="77" fill="#fff4dc" stroke="#fff" stroke-width="3"/><rect x="10" y="10" width="50" height="65" fill="#b9cda9"/><path d="M35 60V27M35 38L22 30M35 46L48 36" stroke="#5e896e" stroke-width="6" stroke-linecap="round"/></svg>
+<svg class="deco" style="right:8%;top:55%;width:15%" viewBox="0 0 80 80"><path d="M40 3L50 29L77 30L56 48L64 76L40 60L15 76L24 48L3 30L30 29Z" fill="#e8cb76" stroke="#fff4dc" stroke-width="4"/></svg>
+<div class="fabric"></div><div class="env" id="env"><div class="back"></div>
+<div class="letter"><div style="font-size:clamp(17px,5vw,23px);color:#b85d58;font-family:Georgia,serif;font-weight:bold">A LITTLE SURPRISE</div><div style="font-size:12px;line-height:2;color:#4f7085;margin-top:8px">亲爱的牛牛：<br>今天所有的星星和祝福<br>都为你而闪耀。♡</div><svg style="width:48%;margin-top:5px" viewBox="0 0 120 40"><path d="M10 30Q30 4 50 27Q75 2 100 30" fill="none" stroke="#c57c70" stroke-width="3"/><path d="M56 6l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#e8c96f"/></svg></div>
+<div class="flap"></div><div class="left"></div><div class="right"></div><div class="front"></div><button class="openbtn" id="open">✉ 打开生日惊喜</button></div>
+<div class="footer">✿ A HANDMADE BIRTHDAY LETTER ✿</div></section>
+<section class="page" id="p2"><div class="heading" style="font-size:clamp(29px,8vw,43px)">HAPPY BIRTHDAY</div><div class="subtitle"><span>✿ A LITTLE PARTY</span><span>FOR NIU NIU ✿</span></div><div class="fabric"></div>
+<svg class="deco float" style="left:2%;top:23%;width:17%" viewBox="0 0 80 100"><path d="M40 6Q10 8 14 42Q16 71 40 75Q65 70 66 40Q65 10 40 6Z" fill="#e8c978" stroke="#fff3dc" stroke-width="4"/><path d="M40 75Q34 88 40 99" stroke="#fff3dc" stroke-width="3" fill="none"/></svg>
+<svg class="deco" style="right:3%;top:27%;width:17%" viewBox="0 0 80 80"><path d="M40 3L50 29L77 30L56 48L64 76L40 60L15 76L24 48L3 30L30 29Z" fill="#e8cb76" stroke="#fff4dc" stroke-width="4"/></svg>
+<svg class="deco" style="left:4%;bottom:20%;width:16%" viewBox="0 0 70 70"><path d="M35 5Q9 5 9 31Q9 59 36 60Q18 42 27 23Q30 12 35 5Z" fill="#e9c875" stroke="#fff" stroke-width="3"/></svg>
+<svg class="deco" style="right:4%;bottom:20%;width:17%" viewBox="0 0 80 80"><path d="M40 3L50 29L77 30L56 48L64 76L40 60L15 76L24 48L3 30L30 29Z" fill="#e8cb76" stroke="#fff4dc" stroke-width="4"/></svg>
+<div class="fabricpaper" style="top:19%;bottom:9%;display:flex;align-items:center;flex-direction:column"><div class="small">✿ TODAY IS YOUR SPECIAL DAY ✿</div><div class="sectitle" style="margin-top:3%">HAPPY BIRTHDAY!</div><div style="font-size:13px;color:#637b83;margin-top:2%">亲爱的牛牛 ♡</div>
+<svg style="width:55%;max-height:39%;margin:4% auto 2%" viewBox="0 0 180 190"><path d="M89 12Q75 -4 82 17Q86 27 91 19Q103 7 89 12" fill="#eac46e" stroke="#fff6dd" stroke-width="3"/><path d="M89 28V57" stroke="#a17c55" stroke-width="7" stroke-linecap="round"/><path d="M58 57Q89 41 120 57L136 85H42Z" fill="#cf8577" stroke="#fff3dc" stroke-width="4"/><path d="M42 82H136V145H42Z" fill="#f0dba9" stroke="#fff3dc" stroke-width="4"/><path d="M42 96Q55 108 70 96Q86 110 101 96Q120 110 136 96" fill="none" stroke="#bd756d" stroke-width="6"/><path d="M35 144H143V160H35Z" fill="#a9b995" stroke="#fff3dc" stroke-width="4"/><path d="M64 126Q89 142 115 126" fill="none" stroke="#bd7469" stroke-width="3"/></svg>
+<div class="small">MAKE A WISH</div><div id="candles" style="font-size:27px;margin:2%"><span class="flame">🕯️</span> <span class="flame">🕯️</span> <span class="flame">🕯️</span></div><div style="font-size:11px;color:#657a7e">闭上眼睛，许下一个生日愿望吧。</div><button class="action" style="margin-top:4%" id="blow">🌬️ 轻轻吹灭蜡烛</button><div id="after" style="display:none;font-size:12px;color:#b35e57;margin-top:3%">愿望已寄出！🎉</div></div><div class="footer">✿ TODAY IS ALL ABOUT YOU ✿</div></section>
+<section class="page" id="p3"><div class="heading" style="font-size:clamp(29px,8vw,43px)">HAPPY BIRTHDAY</div><div class="subtitle"><span>✿ A WISH FROM THE HEART</span><span>FOR YOU ✿</span></div><div class="fabric"></div>
+<svg class="deco float" style="left:3%;top:26%;width:17%" viewBox="0 0 80 80"><path d="M40 3L50 29L77 30L56 48L64 76L40 60L15 76L24 48L3 30L30 29Z" fill="#e8cb76" stroke="#fff4dc" stroke-width="4"/></svg><svg class="deco" style="right:4%;top:25%;width:18%" viewBox="0 0 80 80"><path d="M40 3L50 29L77 30L56 48L64 76L40 60L15 76L24 48L3 30L30 29Z" fill="#e8cb76" stroke="#fff4dc" stroke-width="4"/></svg>
+<svg class="deco" style="left:4%;bottom:15%;width:17%" viewBox="0 0 80 80"><path d="M40 3L50 29L77 30L56 48L64 76L40 60L15 76L24 48L3 30L30 29Z" fill="#e8cb76" stroke="#fff4dc" stroke-width="4"/></svg><svg class="deco float" style="right:4%;bottom:16%;width:19%" viewBox="0 0 100 100"><path d="M50 24C20 -5 0 30 20 51L50 82L80 51C100 30 80 -5 50 24Z" fill="#c97d74" stroke="#fff4df" stroke-width="5"/></svg>
+<div class="fabricpaper" style="top:18%;bottom:8%;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="small">A WISH FROM THE HEART</div><div class="sectitle" style="margin-top:4%">TO 亲爱的牛牛</div><svg style="width:25%;margin:3%" viewBox="0 0 120 105"><path d="M59 27C28 -4 4 28 22 49L59 84L98 49C117 27 87 -4 59 27Z" fill="#c97d74" stroke="#fff4df" stroke-width="5"/><path d="M37 33Q49 21 59 36" fill="none" stroke="#f5d3c6" stroke-width="4"/></svg>
+<div style="width:100%;background:#fff9e9;border:1px solid #e5d4b7;padding:5% 3%;box-shadow:2px 3px #d9c7a7;text-align:center"><div style="font:bold 21px Georgia,serif;color:#b85d58">Happy Birthday!</div><div style="font-size:clamp(11px,3vw,13px);line-height:2.15;color:#506e82;margin-top:5%">不希望你总是很累，<br>希望你可以睡个好觉！<br><br>希望忙碌的日子里，<br>也有时间停下来看看风景。<br>希望你每晚都能安心入睡，<br>每个清晨都带着好心情醒来。<br><br><span style="color:#b85d58">累了就休息，困了就睡觉。<br>你值得被温柔对待。♡</span></div></div><div style="font-size:25px;margin-top:4%">🌙　💤　🌷</div><div class="small" style="margin-top:2%">MADE WITH LOVE, ALWAYS</div></div><div class="footer">✿ SWEET DREAMS, DEAR NIU NIU ✿</div></section>
+</div>
+<div class="controls"><span id="progress">PAGE 01 / 03</span><button class="action" id="restart">↻ 从头播放</button></div>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id);let blown=false,opening=false;
+function page(n){['p1','p2','p3'].forEach((id,i)=>$(id).classList.toggle('active',i===n));$('progress').textContent='PAGE 0'+(n+1)+' / 03'}
+function burst(count=110){let stage=$('stage'),colors=['#f1d77b','#c97a70','#fff0d0','#a8c8d7','#dcaeb7','#a6b795'],shapes=['✦','★','♡','✿','▰'];for(let i=0;i<count;i++){let p=document.createElement('span');p.className='conf';p.textContent=shapes[i%5];p.style.color=colors[i%6];p.style.fontSize=(9+Math.random()*11)+'px';p.style.setProperty('--dx',(Math.random()*510-255)+'px');p.style.setProperty('--dy',(Math.random()*470-235)+'px');p.style.setProperty('--rot',(Math.random()*700-350)+'deg');p.style.animationDelay=(Math.random()*.25)+'s';stage.appendChild(p);setTimeout(()=>p.remove(),2400)}}
+$('open').addEventListener('click',()=>{if(opening)return;opening=true;$('env').classList.add('open');burst(120);setTimeout(()=>{page(1);opening=false},1450)});
+$('blow').addEventListener('click',()=>{if(blown)return;blown=true;$('candles').textContent='🌫️　🌫️　🌫️';$('blow').textContent='愿望已经送达 ✓';$('blow').disabled=true;$('after').style.display='block';burst(120);setTimeout(()=>page(2),1900)});
+$('restart').addEventListener('click',()=>{blown=false;opening=false;$('env').classList.remove('open');$('candles').innerHTML='<span class="flame">🕯️</span> <span class="flame">🕯️</span> <span class="flame">🕯️</span>';$('blow').textContent='🌬️ 轻轻吹灭蜡烛';$('blow').disabled=false;$('after').style.display='none';page(0)});
+})();
+</script></body></html>
